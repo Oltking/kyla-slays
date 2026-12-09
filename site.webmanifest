@@ -1,0 +1,16 @@
+{
+  "name": "Kyla Slays",
+  "short_name": "Kyla Slays",
+  "description": "Hair studio for women — braids, twists, locs and wig installs booked online.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FBF1F7",
+  "theme_color": "#3A1E3E",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

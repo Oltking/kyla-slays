@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Contact | Kyla Slays</title>
+<meta name="description" content="Get in touch with Kyla Slays &mdash; a women's hair studio. WhatsApp, visit or send us a message.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#3A1E3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="js/prices.js"></script>
+<script src="js/promo.js" defer></script>
+<script src="js/nav.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-name" data-salon="name"><span class="brand-first">Kyla</span> <span class="brand-last">Slays</span></div>
+    </a>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html" aria-current="page">Contact</a></li>
+      <li><a href="booking.html" class="btn">Book Now</a></li>
+    </ul>
+    <button class="mobile-menu" type="button" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero hero--compact">
+  <div class="wrap">
+    <span class="hero-eyebrow">Get in touch</span>
+    <h1>Contact us</h1>
+    <p>Questions about a style, hair extensions or an upcoming appointment? Send us a message and we&rsquo;ll reply on WhatsApp.</p>
+    <a data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener" class="btn">Message us on WhatsApp</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <form class="form" id="contactForm" novalidate>
+          <div class="field"><label for="cfName">Full name</label><input id="cfName" autocomplete="name" placeholder="e.g. Amaka Obi"><div class="err" id="eName"></div></div>
+          <div class="field"><label for="cfPhone">Phone number</label><input id="cfPhone" type="tel" autocomplete="tel" placeholder="e.g. +1 740 710-6693"><div class="err" id="ePhone"></div></div>
+          <div class="field full"><label for="cfEmail">Email (optional)</label><input id="cfEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="eEmail"></div></div>
+          <div class="field full"><label for="cfMessage">Message</label><textarea id="cfMessage" rows="4" placeholder="What&rsquo;s on your mind?"></textarea><div class="err" id="eMessage"></div></div>
+          <div class="field full"><button type="submit" class="btn">Prepare WhatsApp message</button></div>
+        </form>
+        <div class="form-status" id="contactStatus" role="status" aria-live="polite" hidden style="margin-top:16px">
+          <strong>Your message is ready to send</strong>
+          <p>Tap below to open WhatsApp with your details pre-filled, or send another message.</p>
+          <a class="wa" id="contactWaLink" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <h3>Visit us</h3>
+        <p>
+          <span data-salon="address">Front Avenue, St Paul, Minnesota</span><br>
+          <span data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</span>
+        </p>
+        <p>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener"><span data-salon="phone">+1 740 710-6693</span></a></p>
+
+        <h3 class="info-gap">Ready to book?</h3>
+        <p>Use the online booking tool to pick your style, day and time. We&rsquo;ll confirm by WhatsApp.</p>
+        <a href="booking.html" class="btn btn-full">Book online</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">
+        <div class="brand-name" data-salon="name"><span class="brand-first">Kyla</span> <span class="brand-last">Slays</span></div>
+      </a>
+      <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
+      <div class="social">
+        <a class="social-btn" data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services &amp; prices</a></li>
+        <li><a href="index.html#about">About Kyla</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Book</h4>
+      <ul>
+        <li><a href="booking.html">Book online</a></li>
+        <li><a href="index.html#services">Browse styles</a></li>
+        <li><a href="contact.html" aria-current="page">Ask a question</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li data-salon="address">Front Avenue, St Paul, Minnesota</li>
+        <li data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</li>
+        <li>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener"><span data-salon="phone">+1 740 710-6693</span></a></li>
+      </ul>
+    </div>
+    <div class="copy">Kyla Slays. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const P = window.SALON_PRICES || {};
+  const SALON = P.salon || { name: "Kyla Slays", whatsapp: "17407106693" };
+  const form = document.getElementById("contactForm");
+  const statusEl = document.getElementById("contactStatus");
+  const waLink = document.getElementById("contactWaLink");
+  const fields = {
+    name: document.getElementById("cfName"),
+    phone: document.getElementById("cfPhone"),
+    email: document.getElementById("cfEmail"),
+    message: document.getElementById("cfMessage")
+  };
+  const errs = {
+    name: document.getElementById("eName"),
+    phone: document.getElementById("ePhone"),
+    email: document.getElementById("eEmail"),
+    message: document.getElementById("eMessage")
+  };
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    let ok = true;
+    const name = fields.name.value.trim();
+    const phone = fields.phone.value.trim();
+    const email = fields.email.value.trim();
+    const message = fields.message.value.trim();
+
+    if (!name) { errs.name.textContent = "Please enter your name."; fields.name.focus(); ok = false; }
+    else errs.name.textContent = "";
+
+    if (!/^[+\d(][\d\s()-]{6,}$/.test(phone)) {
+      errs.phone.textContent = "Please enter a phone number.";
+      if (ok) { fields.phone.focus(); ok = false; }
+    } else errs.phone.textContent = "";
+
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errs.email.textContent = "Please enter a valid email.";
+      if (ok) { fields.email.focus(); ok = false; }
+    } else errs.email.textContent = "";
+
+    if (!message) {
+      errs.message.textContent = "Please enter a message.";
+      if (ok) { fields.message.focus(); ok = false; }
+    } else errs.message.textContent = "";
+
+    if (!ok) {
+      statusEl.hidden = true;
+      return;
+    }
+
+    const lines = [
+      `Hello ${SALON.name},`,
+      "",
+      `Name: ${name}`,
+      `Phone: ${phone}`
+    ];
+    if (email) lines.push(`Email: ${email}`);
+    lines.push("", `Message: ${message}`);
+
+    waLink.href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    statusEl.hidden = false;
+    waLink.focus();
+  });
+})();
+</script>
+</body>
+</html>

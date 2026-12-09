@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book Appointment | Kyla Slays</title>
+<meta name="description" content="Book your appointment at Kyla Slays &mdash; braids, twists, locs and wig installs in St Paul, Minnesota.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#3A1E3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="js/prices.js"></script>
+<script src="js/promo.js" defer></script>
+<script src="js/lightbox.js" defer></script>
+<script src="js/nav.js" defer></script>
+</head>
+<body class="page-booking">
+<header class="header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <div class="brand-name" data-salon="name"><span class="brand-first">Kyla</span> <span class="brand-last">Slays</span></div>
+    </a>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#services">Services</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html" class="btn" aria-current="page">Book Now</a></li>
+    </ul>
+    <button class="mobile-menu" type="button" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<section class="hero hero--compact">
+  <canvas id="braid" aria-hidden="true"></canvas>
+  <div class="wrap hero-split">
+    <div>
+      <span class="hero-eyebrow">Online booking</span>
+      <h1>Book your appointment</h1>
+      <p>Choose your style, size and length, pick an open slot and send your request directly to us on WhatsApp.</p>
+    </div>
+    <div class="hero-info">
+      <div><b>Open:</b> <span data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</span></div>
+      <div><b>Where:</b> <span data-salon="address">Front Avenue, St Paul, Minnesota</span></div>
+      <div><b>WhatsApp:</b> <span data-salon="phone" class="num">+1 740 710-6693</span></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <div>
+    <ol class="progress" id="progress" aria-label="Booking steps"></ol>
+
+    <section class="step" data-step="1" aria-labelledby="s1">
+      <div class="step-head"><span class="step-no">STEP 1 OF 5</span><h2 id="s1">Choose your hairstyle</h2><p>Tap a style to select it. Prices and times update on the next steps.</p></div>
+      <div id="selectedBanner"></div>
+      <div class="chips" id="filters" role="group" aria-label="Filter styles"></div>
+      <div class="booking-grid" id="styles"></div>
+      <div class="nav"><button class="next" type="button" data-next>Next: size &amp; length</button></div>
+    </section>
+
+    <section class="step" data-step="2" aria-labelledby="s2" hidden>
+      <div class="step-head"><span class="step-no">STEP 2 OF 5</span><h2 id="s2">Size &amp; length</h2><p id="s2sub"></p></div>
+      <div class="opts">
+        <div id="sizeWrap"><div class="opt-label">Braid size</div><div class="seg" id="sizes"></div></div>
+        <div id="lenWrap"><div class="opt-label">Length</div><div class="seg" id="lengths"></div></div>
+        <label class="check" id="hairWrap"><input type="checkbox" id="ownHair"> <span>I&rsquo;ll bring my own attachment/extensions <span id="hairSave" style="color:var(--muted)"></span></span></label>
+        <p class="empty-opts" id="noOpts" hidden>This style has no size or length options. Go on to pick your time.</p>
+      </div>
+      <div class="nav"><button class="back" type="button" data-back>Back</button><button class="next" type="button" data-next>Next: day &amp; time</button></div>
+    </section>
+
+    <section class="step" data-step="3" aria-labelledby="s3" hidden>
+      <div class="step-head"><span class="step-no">STEP 3 OF 5</span><h2 id="s3">Pick a day &amp; time</h2><p>Only start times that let us finish before closing are shown.</p></div>
+      <div class="days" id="days"></div>
+      <div class="times" id="times"></div>
+      <p class="hint" id="timeHint"></p>
+      <div class="nav"><button class="back" type="button" data-back>Back</button><button class="next" type="button" data-next>Next: your details</button></div>
+    </section>
+
+    <section class="step" data-step="4" aria-labelledby="s4" hidden>
+      <div class="step-head"><span class="step-no">STEP 4 OF 5</span><h2 id="s4">Your details</h2><p>So we know who&rsquo;s coming and how to reach you.</p></div>
+      <form class="form" id="form" novalidate>
+        <div class="field"><label for="cname">Full name</label><input id="cname" autocomplete="name" placeholder="e.g. Amaka Obi"><div class="err" id="eName"></div></div>
+        <div class="field"><label for="cphone">Phone number</label><input id="cphone" type="tel" autocomplete="tel" placeholder="e.g. +1 740 710-6693"><div class="err" id="ePhone"></div></div>
+        <div class="field full"><label for="cnote">Anything we should know? (optional)</label><textarea id="cnote" rows="3" placeholder="Hair colour, a picture you'll send, tender scalp&hellip;"></textarea></div>
+      </form>
+      <div class="nav"><button class="back" type="button" data-back>Back</button><button class="next" type="button" data-next>Next: review</button></div>
+    </section>
+
+    <section class="step" data-step="5" aria-labelledby="s5" hidden>
+      <div class="step-head"><span class="step-no">STEP 5 OF 5</span><h2 id="s5">Review &amp; book</h2><p>Check everything is right, then book. You can tap Change to fix anything.</p></div>
+      <div class="review"><dl id="reviewList"></dl></div>
+      <p class="hint">Prices and times are estimates. Final price is confirmed at the salon. Please come with washed, detangled hair.</p>
+      <div class="upfront-notice"><strong>50% Upfront Payment Required:</strong> A 50% upfront payment confirms your booking. Remaining balance is due at the salon on the day of your appointment.</div>
+      <div class="nav"><button class="back" type="button" data-back>Back</button><button class="next" type="button" data-book>Book appointment</button></div>
+    </section>
+  </div>
+
+  <aside class="ticket-col">
+    <div class="ticket" aria-live="polite">
+      <div class="ticket-top">
+        <small>Your booking</small>
+        <h3 id="tStyle">&mdash;</h3>
+        <p id="tOpts"></p>
+      </div>
+      <div class="rows" id="ticketRows"></div>
+      <div class="timeline"><i id="tlBar"></i></div>
+      <div class="tl-labels num"><span id="tlOpen"></span><span id="tlClose"></span></div>
+      <div class="perf"></div>
+      <div class="total"><span>Total</span><b id="tTotal" class="num">$0</b></div>
+      <p class="note">Estimate. Final price confirmed at the salon.</p>
+    </div>
+  </aside>
+</main>
+
+<div class="bar" id="bar">
+  <div><b id="bTotal" class="num">$0</b><small id="bSub"></small></div>
+  <button type="button" id="barBtn">Next</button>
+</div>
+
+<div class="overlay" id="done" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="ok">&#10003;</div>
+    <h2 id="doneTitle">Booking ready! Send it on WhatsApp</h2>
+    <p>Your booking reference is <span class="ref num" id="refText"></span>. <span id="doneSub"></span></p>
+    <pre id="msgText"></pre>
+    <div class="actions">
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Send booking on WhatsApp</a>
+      <button class="ghost" type="button" id="copyBtn">Copy booking details</button>
+      <button class="ghost" type="button" id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <a class="brand" href="index.html">
+        <div class="brand-name" data-salon="name"><span class="brand-first">Kyla</span> <span class="brand-last">Slays</span></div>
+      </a>
+      <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
+      <div class="social">
+        <a class="social-btn" data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+    </div>
+    <div>
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#services">Services &amp; prices</a></li>
+        <li><a href="index.html#about">About Kyla</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Book</h4>
+      <ul>
+        <li><a href="booking.html" aria-current="page">Book online</a></li>
+        <li><a href="index.html#services">Browse styles</a></li>
+        <li><a href="contact.html">Ask a question</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Visit</h4>
+      <ul>
+        <li data-salon="address">Front Avenue, St Paul, Minnesota</li>
+        <li data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</li>
+        <li>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/17407106693" target="_blank" rel="noopener"><span data-salon="phone">+1 740 710-6693</span></a></li>
+      </ul>
+    </div>
+    <div class="copy">Kyla Slays. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const P = window.SALON_PRICES;
+  if (!P || !Array.isArray(P.styles) || !P.styles.length) {
+    console.error("SALON_PRICES.styles is missing");
+    return;
+  }
+
+  const SALON = P.salon;
+  const STYLES = P.styles;
+  const SIZES = P.sizes;
+  const LENGTHS = P.lengths;
+  const PROMO = P.promo || { active: false };
+  const $ = id => document.getElementById(id);
+  const esc = P.esc;
+  const money = P.money;
+  const fmtTime = P.fmtTime;
+  const fmtDur = P.fmtDur;
+  const fromPrice = s => P.fromPrice(s);
+  const pad = n => String(n).padStart(2, "0");
+
+  const DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const STEP_NAMES = ["Style","Size & length","Day & time","Your details","Review"];
+
+  const state = {
+    step: 1,
+    maxStep: 1,
+    cat: "All",
+    style: STYLES[0].id,
+    size: "medium",
+    length: "midback",
+    ownHair: false,
+    day: null,
+    time: null,
+    discount: 0,
+    promoApplied: false
+  };
+
+  function promoLabel(){
+    return PROMO.code ? `${PROMO.code} savings` : "Promo savings";
+  }
+
+  function calc(){
+    const s = STYLES.find(x => x.id === state.style) || STYLES[0];
+    const sz = s.noSize ? SIZES[1] : SIZES.find(x => x.id === state.size) || SIZES[1];
+    const ln = s.noLength ? LENGTHS[1] : LENGTHS.find(x => x.id === state.length) || LENGTHS[1];
+    const originalPrice = Math.max(0, Math.round((s.price * sz.p * ln.p - (state.ownHair ? s.hair : 0)) / 5) * 5);
+    const pr = P.applyPromo(originalPrice);
+    const mins = Math.round(s.mins * sz.t * ln.t / 15) * 15;
+    state.discount = pr.discount;
+    state.promoApplied = pr.active;
+    return { s, sz, ln, price: pr.final, mins, discount: pr.discount, originalPrice };
+  }
+
+  function renderProgress(){
+    $("progress").innerHTML = STEP_NAMES.map((n, i) => {
+      const k = i + 1;
+      const st = k === state.step ? "current" : k <= state.maxStep ? "done" : "todo";
+      return `<li><button type="button" data-goto="${k}" data-state="${st}" ${k > state.maxStep || k === state.step ? "disabled" : ""} aria-current="${k === state.step ? "step" : "false"}" aria-label="Step ${k}: ${n}"><span class="bar-seg"></span><span class="lbl">${n}</span></button></li>`;
+    }).join("");
+  }
+
+  function renderSelectedStyleBanner(){
+    const s = STYLES.find(x => x.id === state.style);
+    if (!s) return;
+    const origFrom = fromPrice(s);
+    const pr = P.applyPromo(origFrom);
+    const promoNotice = pr.active && PROMO.notice ? `<div class="promo-notice">${esc(PROMO.notice)} applied!</div>` : "";
+    const priceLine = pr.active && pr.discount > 0
+      ? `From <s class="old-price">${money(pr.original)}</s> ${money(pr.final)} &middot; &approx; ${fmtDur(s.mins)} <span class="discount-tag">-${pr.percent}%</span>`
+      : `From ${money(pr.final)} &middot; &approx; ${fmtDur(s.mins)}`;
+    $("selectedBanner").innerHTML = `
+      <div class="selected-card">
+        <button class="selected-swatch" type="button" data-preview="${esc(s.id)}" aria-label="View full photo of ${esc(s.name)}" title="View full photo" style="background:linear-gradient(135deg,${s.c[0]},${s.c[1]})"><img src="${esc(s.image || "")}" alt="" onerror="this.remove()"></button>
+        <div class="selected-info">
+          <span class="selected-label">Selected style</span>
+          <span class="selected-name">${esc(s.name)}</span>
+          <span class="selected-price">${priceLine}</span>
+        </div>
+        <button class="selected-change" type="button">Change</button>
+      </div>
+      ${promoNotice}`;
+    $("selectedBanner").querySelector(".selected-swatch").addEventListener("click", () => {
+      if (window.SALON_LIGHTBOX) window.SALON_LIGHTBOX.open(s.id, { onSelect: selectStyleById });
+    });
+    $("selectedBanner").querySelector(".selected-change").addEventListener("click", () => {
+      $("selectedBanner").querySelector(".selected-card").style.display = "none";
+      window.scrollTo({ top: $("styles").offsetTop - 90, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+
+  function selectStyleById(id){
+    state.style = id;
+    renderStyles();
+    renderSelectedStyleBanner();
+    update();
+  }
+
+  function renderStyles(){
+    $("styles").innerHTML = STYLES.filter(s => state.cat === "All" || s.cat === state.cat).map(s => {
+      const orig = fromPrice(s);
+      const pr = P.applyPromo(orig);
+      const priceHtml = pr.active && pr.discount > 0
+        ? `<span class="price num">from <s class="old-price">${money(pr.original)}</s> ${money(pr.final)} <span class="discount-pill">-${pr.percent}%</span></span>`
+        : `<span class="price num">from ${money(pr.final)}</span>`;
+      return `
+      <div class="style-card-wrap">
+        <button class="card" type="button" data-style="${esc(s.id)}" aria-pressed="${state.style === s.id}">
+          <span class="swatch" style="background:linear-gradient(135deg,${s.c[0]},${s.c[1]})"><img src="${esc(s.image || "")}" alt="" loading="lazy" onerror="this.remove()"></span>
+          ${state.style === s.id ? `<div class="selected-badge">SELECTED</div>` : ""}
+          <span class="card-body">
+            <h3>${esc(s.name)}</h3>
+            <span class="desc">${esc(s.desc)}</span>
+            <span class="meta">${priceHtml}<span class="dur num">&approx; ${fmtDur(s.mins)}</span></span>
+          </span>
+        </button>
+        <button class="zoom-btn" type="button" data-preview="${esc(s.id)}" aria-label="View full photo of ${esc(s.name)}" title="View full photo">&#x2922;</button>
+      </div>`;
+    }).join("");
+  }
+
+  function validate(step){
+    if (step === 3 && (state.day === null || state.time === null)) {
+      $("timeHint").textContent = "Please choose a day and a start time to continue.";
+      $("timeHint").classList.add("warn");
+      return false;
+    }
+    if (step === 4) {
+      const name = $("cname").value.trim();
+      const phone = $("cphone").value.trim();
+      $("eName").textContent = name ? "" : "Please enter your name.";
+      $("ePhone").textContent = /^[+\d(][\d\s()-]{6,}$/.test(phone) ? "" : "Please enter a phone number we can reach you on.";
+      if (!name) { $("cname").focus(); return false; }
+      if ($("ePhone").textContent) { $("cphone").focus(); return false; }
+    }
+    return true;
+  }
+
+  function go(n){
+    if (n > state.step) {
+      for (let k = state.step; k < n; k++) {
+        if (!validate(k)) {
+          if (k !== state.step) go(k);
+          return;
+        }
+      }
+    }
+    state.step = n;
+    state.maxStep = Math.max(state.maxStep, n);
+    document.querySelectorAll(".step").forEach(s => { s.hidden = +s.dataset.step !== n; });
+    if (n === 5) renderReview();
+    renderProgress();
+    renderBar();
+    window.scrollTo({
+      top: document.querySelector(".layout").offsetTop - 84,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  }
+
+  document.addEventListener("click", e => {
+    if (e.target.closest("[data-next]")) go(state.step + 1);
+    else if (e.target.closest("[data-back]")) go(state.step - 1);
+    else if (e.target.closest("[data-book]")) book();
+    else {
+      const g = e.target.closest("[data-goto]");
+      if (g && !g.disabled) go(+g.dataset.goto);
+    }
+  });
+
+  $("barBtn").addEventListener("click", () => state.step === 5 ? book() : go(state.step + 1));
+
+  function renderBar(){
+    $("barBtn").textContent = state.step === 5 ? "Book appointment" : "Next";
+  }
+
+  const CATS = ["All", ...new Set(STYLES.map(s => s.cat))];
+  function renderFilters(){
+    $("filters").innerHTML = CATS.map(c =>
+      `<button class="chip" type="button" data-cat="${esc(c)}" aria-pressed="${state.cat === c}">${esc(c)}</button>`
+    ).join("");
+  }
+
+  $("filters").addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]");
+    if (!b) return;
+    state.cat = b.dataset.cat;
+    renderFilters();
+    renderStyles();
+  });
+
+  $("styles").addEventListener("click", e => {
+    const p = e.target.closest("[data-preview]");
+    if (p) {
+      if (window.SALON_LIGHTBOX) {
+        const visible = STYLES.filter(s => state.cat === "All" || s.cat === state.cat);
+        window.SALON_LIGHTBOX.open(p.dataset.preview, { styles: visible, onSelect: selectStyleById });
+      }
+      return;
+    }
+    const b = e.target.closest("[data-style]");
+    if (b) selectStyleById(b.dataset.style);
+  });
+
+  $("sizes").addEventListener("click", e => {
+    const b = e.target.closest("[data-size]");
+    if (!b) return;
+    state.size = b.dataset.size;
+    update();
+  });
+
+  $("lengths").addEventListener("click", e => {
+    const b = e.target.closest("[data-len]");
+    if (!b) return;
+    state.length = b.dataset.len;
+    update();
+  });
+
+  $("ownHair").addEventListener("change", e => {
+    state.ownHair = e.target.checked;
+    update();
+  });
+
+  function renderOpts(){
+    const { s } = calc();
+    $("s2sub").textContent = `For ${s.name}. Smaller braids and longer hair take more time and cost a bit more.`;
+    $("sizeWrap").hidden = !!s.noSize;
+    $("lenWrap").hidden = !!s.noLength;
+    $("hairWrap").hidden = !s.hair;
+    $("noOpts").hidden = !(s.noSize && s.noLength && !s.hair);
+    $("hairSave").textContent = s.hair ? `(saves ${money(s.hair)})` : "";
+    if (!s.hair) {
+      state.ownHair = false;
+      $("ownHair").checked = false;
+    }
+    $("sizes").innerHTML = SIZES.map(z => `<button type="button" data-size="${esc(z.id)}" aria-pressed="${state.size === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
+    $("lengths").innerHTML = LENGTHS.map(z => `<button type="button" data-len="${esc(z.id)}" aria-pressed="${state.length === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const DAYS = Array.from({ length: SALON.daysAhead || 21 }, (_, i) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    return d;
+  });
+
+  function slotsFor(d, mins){
+    const h = SALON.hours ? SALON.hours[d.getDay()] : null;
+    if (!h) return [];
+    const open = h[0] * 60;
+    const close = h[1] * 60;
+    const out = [];
+    const now = new Date();
+    const isToday = d.toDateString() === now.toDateString();
+    const nowMin = now.getHours() * 60 + now.getMinutes() + 60;
+    for (let m = open; m + mins <= close; m += SALON.slotMinutes || 30) {
+      if (!isToday || m >= nowMin) out.push(m);
+    }
+    return out;
+  }
+
+  function renderDays(){
+    const { mins } = calc();
+    if (state.day !== null && slotsFor(DAYS[state.day], mins).length === 0) {
+      state.day = null;
+      state.time = null;
+    }
+    $("days").innerHTML = DAYS.map((d, i) => {
+      const closed = !SALON.hours || !SALON.hours[d.getDay()];
+      const none = slotsFor(d, mins).length === 0;
+      return `<button class="day" type="button" data-day="${i}" aria-pressed="${state.day === i}" ${closed || none ? "disabled" : ""} aria-label="${DAYN[d.getDay()]} ${d.getDate()} ${MON[d.getMonth()]}${closed ? " closed" : none ? " no times left for this style" : ""}">
+        <small>${i === 0 ? "Today" : DAYN[d.getDay()]}</small><b class="num">${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`;
+    }).join("");
+  }
+
+  function renderTimes(){
+    const { mins } = calc();
+    $("timeHint").classList.remove("warn");
+    if (state.day === null) {
+      $("times").innerHTML = "";
+      $("timeHint").textContent = "Choose a day to see start times.";
+      return;
+    }
+    const d = DAYS[state.day];
+    const slots = slotsFor(d, mins);
+    if (state.time !== null && !slots.includes(state.time)) state.time = null;
+    $("times").innerHTML = slots.map(m => `<button class="time num" type="button" data-time="${m}" aria-pressed="${state.time === m}">${fmtTime(m)}</button>`).join("");
+    const h = SALON.hours ? SALON.hours[d.getDay()] : [8, 20];
+    $("timeHint").textContent = slots.length
+      ? `This style takes about ${fmtDur(mins)}, so the last start time is ${fmtTime(slots[slots.length - 1])} (we close at ${fmtTime(h[1] * 60)}).`
+      : "No start times left on this day for this style. Try another day.";
+  }
+
+  $("days").addEventListener("click", e => {
+    const b = e.target.closest("[data-day]");
+    if (!b || b.disabled) return;
+    state.day = +b.dataset.day;
+    renderDays();
+    renderTimes();
+    renderTicket();
+  });
+
+  $("times").addEventListener("click", e => {
+    const b = e.target.closest("[data-time]");
+    if (!b) return;
+    state.time = +b.dataset.time;
+    renderTimes();
+    renderTicket();
+  });
+
+  function optText(){
+    const { s, sz, ln } = calc();
+    const bits = [];
+    if (!s.noSize) bits.push(sz.label);
+    if (!s.noLength) bits.push(ln.label + " length");
+    if (state.ownHair) bits.push("own hair");
+    return bits.join(" \u00B7 ");
+  }
+
+  function renderTicket(){
+    const { s, price, mins, discount, originalPrice } = calc();
+    const d = state.day !== null ? DAYS[state.day] : null;
+    const dateTxt = d ? `${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}` : "Choose a day";
+    const startTxt = state.time !== null ? fmtTime(state.time) : "Choose a time";
+    const endTxt = state.time !== null ? fmtTime(state.time + mins) : "\u2014";
+    const durTxt = fmtDur(mins);
+
+    $("tStyle").textContent = s.name;
+    $("tOpts").textContent = optText() || s.cat;
+    $("tTotal").innerHTML = discount > 0 ? `<s class="old-price" style="font-size:16px">${money(originalPrice)}</s> ${money(price)}` : money(price);
+    $("bTotal").innerHTML = discount > 0 ? `<s class="old-price" style="font-size:14px">${money(originalPrice)}</s> ${money(price)}` : money(price);
+    $("bSub").textContent = `${s.name} \u00B7 \u2248 ${durTxt}` + (d && state.time !== null ? ` \u00B7 ${DAYN[d.getDay()]} ${fmtTime(state.time)}` : "");
+
+    const savingsHtml = discount > 0
+      ? `<div class="row savings-row"><span>${esc(promoLabel())}</span><span style="color:var(--gold);font-weight:700">-${money(discount)}</span></div>`
+      : "";
+    $("ticketRows").innerHTML = `
+      <div class="row"><span>Date</span><span>${esc(dateTxt)}</span></div>
+      <div class="row"><span>Start</span><span class="num">${esc(startTxt)}</span></div>
+      <div class="row"><span>Estimated time</span><span class="num">${esc(durTxt)}</span></div>
+      <div class="row"><span>You should be done by</span><span class="num">${esc(endTxt)}</span></div>
+      ${savingsHtml}`;
+
+    const h = d ? SALON.hours[d.getDay()] : SALON.hours[1];
+    const open = h[0] * 60;
+    const close = h[1] * 60;
+    const span = close - open;
+    const start = state.time !== null ? state.time : open;
+    $("tlBar").style.left = ((start - open) / span * 100) + "%";
+    $("tlBar").style.width = Math.min(100, mins / span * 100) + "%";
+    $("tlBar").style.opacity = state.time !== null ? 1 : .35;
+    $("tlOpen").textContent = "Open " + fmtTime(open);
+    $("tlClose").textContent = "Close " + fmtTime(close);
+  }
+
+  function renderReview(){
+    const { s, price, mins, discount, originalPrice } = calc();
+    const d = DAYS[state.day];
+    const note = $("cnote").value.trim();
+    const items = [
+      ["Hairstyle", s.name, 1],
+      ["Size & length", optText() || "Standard", 2],
+      ["Hair", state.ownHair ? "I'll bring my own" : (s.hair ? "Salon provides" : "Not needed"), 2],
+      ["Date", `${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, 3],
+      ["Time", `${fmtTime(state.time)} \u2013 about ${fmtTime(state.time + mins)}`, 3],
+      ["Estimated time", fmtDur(mins), 3],
+      ["Name", $("cname").value.trim(), 4],
+      ["Phone", $("cphone").value.trim(), 4]
+    ];
+    if (note) items.push(["Note", note, 4]);
+    const savingsHtml = discount > 0
+      ? `<div class="ritem"><dt>${esc(promoLabel())}</dt><dd style="color:var(--gold);font-weight:700">-${money(discount)}</dd></div>`
+      : "";
+    $("reviewList").innerHTML = items.map(([k, v, st]) =>
+      `<div class="ritem"><dt>${esc(k)}</dt><dd>${esc(v)}<button class="edit" type="button" data-goto="${st}">Change</button></dd></div>`
+    ).join("") + savingsHtml + `<div class="ritem grand"><dt>Total</dt><dd class="num">${discount > 0 ? `<s class="old-price" style="font-size:16px">${money(originalPrice)}</s> ` : ""}${money(price)}</dd></div>`;
+  }
+
+  function update(){
+    renderOpts();
+    renderDays();
+    renderTimes();
+    renderTicket();
+  }
+
+  function book(){
+    if (!validate(3)) return go(3);
+    if (!validate(4)) return go(4);
+    const { s, sz, ln, price, mins, discount } = calc();
+    const name = $("cname").value.trim();
+    const phone = $("cphone").value.trim();
+    const d = DAYS[state.day];
+    const ref = `${SALON.code}-${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const upfront = Math.round(price * 0.5 / 5) * 5;
+    const lines = [
+      `Hello ${SALON.name}, I'd like to book:`,
+      "",
+      `Ref: ${ref}`,
+      `Style: ${s.name}${s.noSize ? "" : " (" + sz.label + ")"}${s.noLength ? "" : ", " + ln.label + " length"}`,
+      `Hair: ${state.ownHair ? "I'll bring my own" : "Salon to provide"}`,
+      `Date: ${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,
+      `Time: ${fmtTime(state.time)} (done by about ${fmtTime(state.time + mins)})`,
+      `Estimated time: ${fmtDur(mins)}`,
+      `Price: ${money(price)}${discount > 0 ? ` (${promoLabel()}: -${money(discount)})` : ""}`,
+      "",
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      "",
+      `50% upfront payment of ${money(upfront)} required to confirm your booking.`,
+      `Pay upfront to secure your slot. Remaining balance due at the salon.`
+    ];
+    const note = $("cnote").value.trim();
+    if (note) lines.push(`Note: ${note}`);
+    const msg = lines.join("\n");
+    $("refText").textContent = ref;
+    $("doneSub").textContent = `Tap the green button to send your request on WhatsApp. A 50% upfront payment of ${money(upfront)} secures your slot.`;
+    $("msgText").textContent = msg;
+    $("waLink").href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}`;
+    $("done").hidden = false;
+    $("waLink").focus();
+  }
+
+  $("closeBtn").addEventListener("click", () => { $("done").hidden = true; });
+  $("done").addEventListener("click", e => { if (e.target.id === "done") $("done").hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("done").hidden) $("done").hidden = true; });
+  $("copyBtn").addEventListener("click", async () => {
+    const t = $("msgText").textContent;
+    try {
+      await navigator.clipboard.writeText(t);
+      $("copyBtn").textContent = "Copied";
+    } catch {
+      const r = document.createRange();
+      r.selectNodeContents($("msgText"));
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+      $("copyBtn").textContent = "Text selected. Copy it now";
+    }
+    setTimeout(() => { $("copyBtn").textContent = "Copy booking details"; }, 2500);
+  });
+
+  (function(){
+    const cv = $("braid");
+    if (!cv) return;
+    const ctx = cv.getContext("2d");
+    function draw(){
+      const w = cv.clientWidth, h = cv.clientHeight, dpr = devicePixelRatio || 1;
+      cv.width = w * dpr;
+      cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.strokeStyle = "#F6C6DE";
+      ctx.lineWidth = 1.4;
+      for (let x = 20; x < w + 40; x += 34) {
+        for (let k = 0; k < 3; k++) {
+          ctx.beginPath();
+          for (let y = -10; y <= h + 10; y += 4) {
+            const xx = x + Math.sin((y / 22) + k * 2.094) * 9;
+            y === -10 ? ctx.moveTo(xx, y) : ctx.lineTo(xx, y);
+          }
+          ctx.stroke();
+        }
+      }
+    }
+    draw();
+    addEventListener("resize", draw);
+  })();
+
+  const styleParam = new URLSearchParams(location.search).get("style");
+  const stored = localStorage.getItem("ksl_selected_style");
+  const initialStyle = styleParam || stored;
+  if (initialStyle && STYLES.some(s => s.id === initialStyle)) {
+    state.style = initialStyle;
+    localStorage.removeItem("ksl_selected_style");
+  }
+  renderSelectedStyleBanner();
+  renderFilters();
+  renderStyles();
+  state.day = DAYS.findIndex(d => slotsFor(d, calc().mins).length > 0);
+  if (state.day < 0) state.day = null;
+  update();
+  renderProgress();
+  renderBar();
+  if (initialStyle) {
+    setTimeout(() => {
+      const selCard = $("styles").querySelector(`[data-style="${CSS.escape(initialStyle)}"]`);
+      if (selCard) selCard.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    }, 100);
+  }
+})();
+</script>
+</body>
+</html>
