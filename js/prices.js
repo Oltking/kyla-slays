@@ -6,7 +6,7 @@ window.SALON_PRICES = {
     code: "KSL",
     whatsapp: "17407106693",
     phoneDisplay: "+1 740 710-6693",
-    address: "Front Avenue, St Paul, Minnesota",
+    address: "Columbus, E Hudson Street",
     hours: {0:[13,19],1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,20]},
     slotMinutes: 30,
     daysAhead: 21
