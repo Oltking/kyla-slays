@@ -4,7 +4,7 @@ window.SALON_PRICES = {
   salon: {
     name: "Kyla Slays",
     code: "KSL",
-    whatsapp: "13523565913",
+    sms: "+13523565913",
     phoneDisplay: "+1 352-356-5913",
     address: "Columbus, E Hudson Street",
     hours: {0:[13,19],1:[8,20],2:[8,20],3:[8,20],4:[8,20],5:[8,20],6:[7,20]},
@@ -102,4 +102,9 @@ window.SALON_PRICES.applyPromo = function(amount){
 
 window.SALON_PRICES.fromPrice = function(s){
   return Math.round(s.price * (s.noSize ? 1 : 0.8) * (s.noLength ? 1 : 0.9) / 5) * 5;
+};
+
+window.SALON_PRICES.smsHref = function(body){
+  const target = (this.salon && this.salon.sms) || "+13523565913";
+  return `sms:${target}&body=${encodeURIComponent(body || "")}`;
 };

@@ -39,12 +39,12 @@
     <div>
       <span class="hero-eyebrow">Online booking</span>
       <h1>Book your appointment</h1>
-      <p>Choose your style, size and length, pick an open slot and send your request directly to us on WhatsApp.</p>
+      <p>Choose your style, size and length, pick an open slot and send your request directly to us by text message.</p>
     </div>
     <div class="hero-info">
       <div><b>Open:</b> <span data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</span></div>
       <div><b>Where:</b> <span data-salon="address">Columbus, E Hudson Street</span></div>
-      <div><b>WhatsApp:</b> <span data-salon="phone" class="num">+1 352-356-5913</span></div>
+      <div><b>Text:</b> <span data-salon="phone" class="num">+1 352-356-5913</span></div>
     </div>
   </div>
 </section>
@@ -124,11 +124,11 @@
 <div class="overlay" id="done" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="ok">&#10003;</div>
-    <h2 id="doneTitle">Booking ready! Send it on WhatsApp</h2>
+    <h2 id="doneTitle">Booking ready! Send by text</h2>
     <p>Your booking reference is <span class="ref num" id="refText"></span>. <span id="doneSub"></span></p>
     <pre id="msgText"></pre>
     <div class="actions">
-      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Send booking on WhatsApp</a>
+      <a class="wa" id="smsLink" href="#">Send booking in Messages</a>
       <button class="ghost" type="button" id="copyBtn">Copy booking details</button>
       <button class="ghost" type="button" id="closeBtn">Close</button>
     </div>
@@ -143,7 +143,7 @@
       </a>
       <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
       <div class="social">
-        <a class="social-btn" data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="social-btn" data-salon="sms-link" href="sms:+13523565913">Text us</a>
       </div>
     </div>
     <div>
@@ -168,7 +168,7 @@
       <ul>
         <li data-salon="address">Columbus, E Hudson Street</li>
         <li data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</li>
-        <li>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener"><span data-salon="phone">+1 352-356-5913</span></a></li>
+        <li>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></li>
       </ul>
     </div>
     <div class="copy">Kyla Slays. All rights reserved.</div>
@@ -591,11 +591,11 @@
     if (note) lines.push(`Note: ${note}`);
     const msg = lines.join("\n");
     $("refText").textContent = ref;
-    $("doneSub").textContent = `Tap the green button to send your request on WhatsApp. A 50% upfront payment of ${money(upfront)} secures your slot.`;
+    $("doneSub").textContent = `Tap below to send your booking in Messages. A 50% upfront payment of ${money(upfront)} secures your slot.`;
     $("msgText").textContent = msg;
-    $("waLink").href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(msg)}`;
+    $("smsLink").href = P.smsHref ? P.smsHref(msg) : `sms:${SALON.sms || "+13523565913"}&body=${encodeURIComponent(msg)}`;
     $("done").hidden = false;
-    $("waLink").focus();
+    $("smsLink").focus();
   }
 
   $("closeBtn").addEventListener("click", () => { $("done").hidden = true; });

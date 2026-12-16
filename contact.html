@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contact | Kyla Slays</title>
-<meta name="description" content="Get in touch with Kyla Slays &mdash; a women's hair studio. WhatsApp, visit or send us a message.">
+<meta name="description" content="Get in touch with Kyla Slays &mdash; a women's hair studio. Text, visit or send us a message.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@1,700&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -36,8 +36,8 @@
   <div class="wrap">
     <span class="hero-eyebrow">Get in touch</span>
     <h1>Contact us</h1>
-    <p>Questions about a style, hair extensions or an upcoming appointment? Send us a message and we&rsquo;ll reply on WhatsApp.</p>
-    <a data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener" class="btn">Message us on WhatsApp</a>
+    <p>Questions about a style, hair extensions or an upcoming appointment? Send us a message and we&rsquo;ll reply by text.</p>
+    <a data-salon="sms-link" href="sms:+13523565913" class="btn">Text us in Messages</a>
   </div>
 </section>
 
@@ -50,12 +50,12 @@
           <div class="field"><label for="cfPhone">Phone number</label><input id="cfPhone" type="tel" autocomplete="tel" placeholder="e.g. +1 352-356-5913"><div class="err" id="ePhone"></div></div>
           <div class="field full"><label for="cfEmail">Email (optional)</label><input id="cfEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" id="eEmail"></div></div>
           <div class="field full"><label for="cfMessage">Message</label><textarea id="cfMessage" rows="4" placeholder="What&rsquo;s on your mind?"></textarea><div class="err" id="eMessage"></div></div>
-          <div class="field full"><button type="submit" class="btn">Prepare WhatsApp message</button></div>
+          <div class="field full"><button type="submit" class="btn">Prepare text message</button></div>
         </form>
         <div class="form-status" id="contactStatus" role="status" aria-live="polite" hidden style="margin-top:16px">
           <strong>Your message is ready to send</strong>
-          <p>Tap below to open WhatsApp with your details pre-filled, or send another message.</p>
-          <a class="wa" id="contactWaLink" href="#" target="_blank" rel="noopener">Open in WhatsApp</a>
+          <p>Tap below to open Messages with your details pre-filled, or send another message.</p>
+          <a class="wa" id="contactSmsLink" href="#">Open in Messages</a>
         </div>
       </div>
 
@@ -65,10 +65,10 @@
           <span data-salon="address">Columbus, E Hudson Street</span><br>
           <span data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</span>
         </p>
-        <p>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener"><span data-salon="phone">+1 352-356-5913</span></a></p>
+        <p>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></p>
 
         <h3 class="info-gap">Ready to book?</h3>
-        <p>Use the online booking tool to pick your style, day and time. We&rsquo;ll confirm by WhatsApp.</p>
+        <p>Use the online booking tool to pick your style, day and time. We&rsquo;ll confirm by text message.</p>
         <a href="booking.html" class="btn btn-full">Book online</a>
       </div>
     </div>
@@ -83,7 +83,7 @@
       </a>
       <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
       <div class="social">
-        <a class="social-btn" data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="social-btn" data-salon="sms-link" href="sms:+13523565913">Text us</a>
       </div>
     </div>
     <div>
@@ -108,7 +108,7 @@
       <ul>
         <li data-salon="address">Columbus, E Hudson Street</li>
         <li data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</li>
-        <li>WhatsApp: <a class="info-link" data-salon="wa-link" href="https://wa.me/13523565913" target="_blank" rel="noopener"><span data-salon="phone">+1 352-356-5913</span></a></li>
+        <li>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></li>
       </ul>
     </div>
     <div class="copy">Kyla Slays. All rights reserved.</div>
@@ -118,10 +118,10 @@
 <script>
 (function(){
   const P = window.SALON_PRICES || {};
-  const SALON = P.salon || { name: "Kyla Slays", whatsapp: "13523565913" };
+  const SALON = P.salon || { name: "Kyla Slays", sms: "+13523565913" };
   const form = document.getElementById("contactForm");
   const statusEl = document.getElementById("contactStatus");
-  const waLink = document.getElementById("contactWaLink");
+  const smsLink = document.getElementById("contactSmsLink");
   const fields = {
     name: document.getElementById("cfName"),
     phone: document.getElementById("cfPhone"),
@@ -175,9 +175,10 @@
     if (email) lines.push(`Email: ${email}`);
     lines.push("", `Message: ${message}`);
 
-    waLink.href = `https://wa.me/${SALON.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+    const body = lines.join("\n");
+    smsLink.href = P.smsHref ? P.smsHref(body) : `sms:${SALON.sms}&body=${encodeURIComponent(body)}`;
     statusEl.hidden = false;
-    waLink.focus();
+    smsLink.focus();
   });
 })();
 </script>

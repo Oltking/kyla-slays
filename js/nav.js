@@ -40,7 +40,7 @@
     const s = P.salon;
     const esc = P.esc || (v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])));
     const hours = P.hoursSummary ? P.hoursSummary() : "";
-    const waUrl = `https://wa.me/${s.whatsapp}`;
+    const smsUrl = `sms:${s.sms || "+13523565913"}`;
     document.querySelectorAll("[data-salon='name']").forEach(el => {
       const parts = String(s.name || "").trim().split(/\s+/);
       if (parts.length > 1) {
@@ -52,6 +52,6 @@
     document.querySelectorAll("[data-salon='address']").forEach(el => { el.textContent = s.address; });
     document.querySelectorAll("[data-salon='hours']").forEach(el => { if (hours) el.textContent = hours; });
     document.querySelectorAll("[data-salon='phone']").forEach(el => { el.textContent = s.phoneDisplay; });
-    document.querySelectorAll("[data-salon='wa-link']").forEach(el => { el.href = waUrl; });
+    document.querySelectorAll("[data-salon='sms-link']").forEach(el => { el.href = smsUrl; });
   }
 })();

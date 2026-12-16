@@ -5,8 +5,8 @@ Static salon booking website for **Kyla Slays**.
 ## Structure
 
 - `index.html` — Home page, styles & upfront prices (with category filters & photo lightbox), studio story, and reviews
-- `booking.html` — 5-step online booking & WhatsApp confirmation
-- `contact.html` — Contact form (WhatsApp handoff), hours, and studio location
+- `booking.html` — 5-step online booking & SMS text confirmation
+- `contact.html` — Contact form (Messages/SMS handoff), hours, and studio location
 - `js/prices.js` — Single source of truth for salon info, styles, prices, hours, promos, and formatting helpers
 - `js/promo.js` — Site-wide promotion announcement banner
 - `js/lightbox.js` — Full-size photo viewer
