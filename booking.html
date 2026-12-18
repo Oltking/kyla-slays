@@ -538,7 +538,7 @@
     const items = [
       ["Hairstyle", s.name, 1],
       ["Size & length", optText() || "Standard", 2],
-      ["Hair", state.ownHair ? "I'll bring my own" : (s.hair ? "Salon provides" : "Not needed"), 2],
+      ["Hair", state.ownHair ? "I'll bring my own" : (s.hairIncluded ? "Hair included" : (s.hair ? "Salon provides" : "Not needed")), 2],
       ["Date", `${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`, 3],
       ["Time", `${fmtTime(state.time)} \u2013 about ${fmtTime(state.time + mins)}`, 3],
       ["Estimated time", fmtDur(mins), 3],
@@ -575,7 +575,7 @@
       "",
       `Ref: ${ref}`,
       `Style: ${s.name}${s.noSize ? "" : " (" + sz.label + ")"}${s.noLength ? "" : ", " + ln.label + " length"}`,
-      `Hair: ${state.ownHair ? "I'll bring my own" : "Salon to provide"}`,
+      `Hair: ${state.ownHair ? "I'll bring my own" : (s.hairIncluded ? "Hair included" : "Salon to provide")}`,
       `Date: ${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,
       `Time: ${fmtTime(state.time)} (done by about ${fmtTime(state.time + mins)})`,
       `Estimated time: ${fmtDur(mins)}`,

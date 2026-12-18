@@ -25,7 +25,9 @@ window.SALON_PRICES = {
     {id:"kinky", name:"Kinky Twist", cat:"Twists", price:210, mins:300, hair:30, desc:"Natural-looking textured twists.", c:["#4A2A20","#CFA089"], image:"images/styles/kinky.JPG"},
     {id:"butterfly", name:"Butterfly Locs", cat:"Locs", price:260, mins:300, hair:40, desc:"Distressed, loopy locs with lots of volume.", c:["#6B2A74","#E0B0E8"], image:"images/styles/butterfly.JPG"},
     {id:"faux", name:"Faux Locs", cat:"Locs", price:280, mins:360, hair:40, desc:"Wrapped locs that look grown-in.", c:["#38261B","#B99472"], image:"images/styles/faux.JPG"},
-    {id:"wig", name:"Frontal Wig Install", cat:"Wigs", price:120, mins:120, hair:0, desc:"Lace melt, plucking and styling (wig not included).", c:["#2A1630","#D7A6C4"], noLength:true, noSize:true, image:"images/styles/wig.JPG"}
+    {id:"wig", name:"Frontal Wig Install", cat:"Wigs", price:120, mins:120, hair:0, desc:"Lace melt, plucking and styling (wig not included).", c:["#2A1630","#D7A6C4"], noLength:true, noSize:true, image:"images/styles/wig.JPG"},
+    {id:"sew-in", name:"Sew-In", cat:"Sew-Ins", price:150, mins:180, hair:0, hairIncluded:true, desc:"Sleek, voluminous sew-in install with styled layers (hair included).", c:["#2A1630","#E7B6CF"], noLength:true, noSize:true, image:"images/styles/sew-in.jpg"},
+    {id:"flip-over-sew-in", name:"Flip Over Sew-In", cat:"Sew-Ins", price:160, mins:180, hair:0, hairIncluded:true, desc:"Versatile flip-over sew-in with soft, natural blending and curls (hair included).", c:["#3B1E40","#D7A6C4"], noLength:true, noSize:true, image:"images/styles/flip-over-sew-in.jpg"}
   ],
   sizes: [
     {id:"large", label:"Large", note:"Faster", p:0.8, t:0.75},
