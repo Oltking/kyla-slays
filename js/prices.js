@@ -25,7 +25,7 @@ window.SALON_PRICES = {
     {id:"box", name:"Box Braids", cat:"Braids", price:200, mins:300, hair:25, desc:"Classic square parts, lasts 6–8 weeks.", c:["#3B1E40","#B68AC1"], image:"images/styles/box.jpg"},
     {id:"fulani", name:"Fulani Braids", cat:"Braids", price:180, mins:240, hair:20, desc:"Centre cornrow with side braids and beads.", c:["#9A6B12","#F0D49B"], image:"images/styles/fulani.JPG"},
     {id:"bob", name:"Bob Braids", cat:"Braids", price:150, mins:210, hair:20, desc:"Short, chic and quick to make.", c:["#C25B84","#F4C9D9"], noLength:true, image:"images/styles/bob.jpg"},
-    {id:"stitch", name:"Stitch Braids", cat:"Cornrows", price:120, mins:150, hair:15, desc:"Neat stitched cornrows, straight back or designs.", c:["#2E5E4E","#A9D4C2"], image:"images/styles/stitch.JPG"},
+    {id:"stitch", name:"Stitch Braids", cat:"Cornrows", price:120, mins:150, hair:15, desc:"Neat stitched cornrows, straight back or designs.", c:["#2E5E4E","#A9D4C2"], noLength:true, noSize:true, image:"images/styles/stitch.JPG"},
     {id:"passion", name:"Passion Twist", cat:"Twists", price:200, mins:270, hair:35, desc:"Soft, bouncy, boho twists.", c:["#8C3B2E","#EDB8A8"], image:"images/styles/passion.JPG"},
     {id:"butterfly", name:"Butterfly Locs", cat:"Locs", price:260, mins:300, hair:40, desc:"Distressed, loopy locs with lots of volume.", c:["#6B2A74","#E0B0E8"], image:"images/styles/butterfly.JPG"},
     {id:"faux", name:"Faux Locs", cat:"Locs", price:280, mins:360, hair:40, desc:"Wrapped locs that look grown-in.", c:["#38261B","#B99472"], image:"images/styles/faux.JPG"},
