@@ -29,7 +29,8 @@ window.SALON_PRICES = {
     {id:"sew-in", name:"Sew-In", cat:"Sew-Ins", price:150, mins:180, hair:0, hairIncluded:true, desc:"Sleek, voluminous sew-in install with styled layers (hair included).", c:["#2A1630","#E7B6CF"], noLength:true, noSize:true, image:"images/styles/sew-in.jpg"},
     {id:"flip-over-sew-in", name:"Flip Over Sew-In", cat:"Sew-Ins", price:160, mins:180, hair:0, hairIncluded:true, desc:"Versatile flip-over sew-in with soft, natural blending and curls (hair included).", c:["#3B1E40","#D7A6C4"], noLength:true, noSize:true, image:"images/styles/flip-over-sew-in.jpg"},
     {id:"sleek-straight-sew-in", name:"Sleek Straight Sew-In", cat:"Sew-Ins", price:170, mins:180, hair:0, hairIncluded:true, desc:"Bone-straight middle-part sew-in with a glassy, flat-ironed finish (hair included).", c:["#1F4A63","#E7B6CF"], noLength:true, noSize:true, image:"images/styles/sleek-straight-sew-in.jpg"},
-    {id:"flip-over-sew-in-curls", name:"Flip Over Sew-In — Sculpted Curls", cat:"Sew-Ins", price:160, mins:165, hair:0, desc:"Layered flip-over sew-in styled with feathered waves and laid edges (hair not included).", c:["#38261B","#E3BE8E"], noLength:true, noSize:true, image:"images/styles/flip-over-sew-in-curls.jpg"}
+    {id:"flip-over-sew-in-curls", name:"Flip Over Sew-In — Sculpted Curls", cat:"Sew-Ins", price:160, mins:165, hair:0, desc:"Layered flip-over sew-in styled with feathered waves and laid edges (hair not included).", c:["#38261B","#E3BE8E"], noLength:true, noSize:true, image:"images/styles/flip-over-sew-in-curls.jpg"},
+    {id:"closure-sew-in", name:"Closure Sew-In", cat:"Sew-Ins", price:180, mins:210, hair:0, hairIncluded:true, desc:"Seamless lace closure sew-in with zero leave-out and soft layered waves (hair included).", c:["#5B3A1E","#F0D49B"], noLength:true, noSize:true, image:"images/styles/closure-sew-in.jpg"}
   ],
   sizes: [
     {id:"large", label:"Large", note:"Faster", p:0.8, t:0.75},
