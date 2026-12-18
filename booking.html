@@ -227,7 +227,7 @@
     const mins = Math.round(s.mins * sz.t * ln.t / 15) * 15;
     state.discount = pr.discount;
     state.promoApplied = pr.active;
-    return { s, sz, ln, price: pr.final, mins, discount: pr.discount, originalPrice };
+    return { s, sz, ln, price: pr.final, mins, discount: pr.discount, originalPrice: pr.original };
   }
 
   function renderProgress(){

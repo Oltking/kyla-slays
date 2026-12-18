@@ -43,7 +43,7 @@ window.SALON_PRICES = {
     {id:"hip", label:"Hip / butt", note:"Extra long", p:1.4, t:1.35}
   ],
   promo: {
-    active: false,
+    active: true,
     code: "DECEMBER2026",
     percent: 20,
     startDate: "2026-12-01",
@@ -93,12 +93,12 @@ window.SALON_PRICES.isPromoActive = function(now){
 
 window.SALON_PRICES.applyPromo = function(amount){
   if (!this.isPromoActive()) return { original: amount, final: amount, discount: 0, percent: 0, active: false };
-  const pct = this.promo.percent;
-  const discount = Math.round(amount * pct / 100 / 5) * 5;
+  const pct = Math.min(99, this.promo.percent);
+  const original = Math.round(amount / (1 - pct / 100) / 5) * 5;
   return {
-    original: amount,
-    final: Math.max(0, amount - discount),
-    discount,
+    original,
+    final: amount,
+    discount: Math.max(0, original - amount),
     percent: pct,
     active: true
   };
