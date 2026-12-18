@@ -43,7 +43,7 @@ window.SALON_PRICES = {
     {id:"hip", label:"Hip / butt", note:"Extra long", p:1.4, t:1.35}
   ],
   promo: {
-    active: true,
+    active: false,
     code: "DECEMBER2026",
     percent: 20,
     startDate: "2026-12-01",
