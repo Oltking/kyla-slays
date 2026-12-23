@@ -85,6 +85,7 @@
       <form class="form" id="form" novalidate>
         <div class="field"><label for="cname">Full name</label><input id="cname" autocomplete="name" placeholder="e.g. Amaka Obi"><div class="err" id="eName"></div></div>
         <div class="field"><label for="cphone">Phone number</label><input id="cphone" type="tel" autocomplete="tel" placeholder="e.g. +1 352-356-5913"><div class="err" id="ePhone"></div></div>
+        <div class="field full"><label for="cemail">Email address</label><input id="cemail" type="email" autocomplete="email" placeholder="e.g. you@example.com"><div class="err" id="eEmail"></div></div>
         <div class="field full"><label for="cnote">Anything we should know? (optional)</label><textarea id="cnote" rows="3" placeholder="Hair colour, a picture you'll send, tender scalp&hellip;"></textarea></div>
       </form>
       <div class="nav"><button class="back" type="button" data-back>Back</button><button class="next" type="button" data-next>Next: review</button></div>
@@ -306,10 +307,13 @@
     if (step === 4) {
       const name = $("cname").value.trim();
       const phone = $("cphone").value.trim();
+      const email = $("cemail").value.trim();
       $("eName").textContent = name ? "" : "Please enter your name.";
       $("ePhone").textContent = /^[+\d(][\d\s()-]{6,}$/.test(phone) ? "" : "Please enter a phone number we can reach you on.";
+      $("eEmail").textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Please enter a valid email address for your confirmation.";
       if (!name) { $("cname").focus(); return false; }
       if ($("ePhone").textContent) { $("cphone").focus(); return false; }
+      if ($("eEmail").textContent) { $("cemail").focus(); return false; }
     }
     return true;
   }
@@ -543,7 +547,8 @@
       ["Time", `${fmtTime(state.time)} \u2013 about ${fmtTime(state.time + mins)}`, 3],
       ["Estimated time", fmtDur(mins), 3],
       ["Name", $("cname").value.trim(), 4],
-      ["Phone", $("cphone").value.trim(), 4]
+      ["Phone", $("cphone").value.trim(), 4],
+      ["Email", $("cemail").value.trim(), 4]
     ];
     if (note) items.push(["Note", note, 4]);
     const savingsHtml = discount > 0
@@ -567,6 +572,7 @@
     const { s, sz, ln, price, mins, discount } = calc();
     const name = $("cname").value.trim();
     const phone = $("cphone").value.trim();
+    const email = $("cemail").value.trim();
     const d = DAYS[state.day];
     const ref = `${SALON.code}-${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
     const upfront = Math.round(price * 0.5 / 5) * 5;
@@ -583,6 +589,7 @@
       "",
       `Name: ${name}`,
       `Phone: ${phone}`,
+      `Email: ${email}`,
       "",
       `50% upfront payment of ${money(upfront)} required to confirm your booking.`,
       `Pay upfront to secure your slot. Remaining balance due at the salon.`
