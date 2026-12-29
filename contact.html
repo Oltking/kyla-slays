@@ -37,7 +37,10 @@
     <span class="hero-eyebrow">Get in touch</span>
     <h1>Contact us</h1>
     <p>Questions about a style, hair extensions or an upcoming appointment? Send us a message and we&rsquo;ll reply by text.</p>
-    <a data-salon="sms-link" href="sms:+13523565913" class="btn">Text us in Messages</a>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <a href="https://wa.me/13523565913" target="_blank" rel="noopener" class="btn">Message on WhatsApp</a>
+      <a data-salon="sms-link" href="sms:+13523565913" class="btn btn-outline">Text us in Messages</a>
+    </div>
   </div>
 </section>
 
@@ -54,8 +57,11 @@
         </form>
         <div class="form-status" id="contactStatus" role="status" aria-live="polite" hidden style="margin-top:16px">
           <strong>Your message is ready to send</strong>
-          <p>Tap below to open Messages with your details pre-filled, or send another message.</p>
-          <a class="wa" id="contactSmsLink" href="#">Open in Messages</a>
+          <p>Tap below to send via WhatsApp or Messages with your details pre-filled.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <a class="wa" id="contactWaLink" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+            <a class="wa" id="contactSmsLink" href="#" style="background:var(--ink)">Open in Messages</a>
+          </div>
         </div>
       </div>
 
@@ -65,7 +71,7 @@
           <span data-salon="address">Columbus, E Hudson Street</span><br>
           <span data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</span>
         </p>
-        <p>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></p>
+        <p>WhatsApp: <a class="info-link" href="https://wa.me/13523565913" target="_blank" rel="noopener">+1 352-356-5913</a><br>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></p>
 
         <h3 class="info-gap">Ready to book?</h3>
         <p>Use the online booking tool to pick your style, day and time. We&rsquo;ll confirm by text message.</p>
@@ -83,6 +89,7 @@
       </a>
       <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
       <div class="social">
+        <a class="social-btn" href="https://wa.me/13523565913" target="_blank" rel="noopener">WhatsApp</a>
         <a class="social-btn" data-salon="sms-link" href="sms:+13523565913">Text us</a>
       </div>
     </div>
@@ -176,9 +183,11 @@
     lines.push("", `Message: ${message}`);
 
     const body = lines.join("\n");
+    const waLink = document.getElementById("contactWaLink");
+    if (waLink) waLink.href = P.waHref ? P.waHref(body) : `https://wa.me/13523565913?text=${encodeURIComponent(body)}`;
     smsLink.href = P.smsHref ? P.smsHref(body) : `sms:${SALON.sms}&body=${encodeURIComponent(body)}`;
     statusEl.hidden = false;
-    smsLink.focus();
+    (waLink || smsLink).focus();
   });
 })();
 </script>

@@ -58,14 +58,16 @@
       <div id="selectedBanner"></div>
       <div class="chips" id="filters" role="group" aria-label="Filter styles"></div>
       <div class="booking-grid" id="styles"></div>
-      <div class="nav"><button class="next" type="button" data-next>Next: size &amp; length</button></div>
+      <div class="nav"><button class="next" type="button" data-next>Next: size, length &amp; color</button></div>
     </section>
 
     <section class="step" data-step="2" aria-labelledby="s2" hidden>
-      <div class="step-head"><span class="step-no">STEP 2 OF 5</span><h2 id="s2">Size &amp; length</h2><p id="s2sub"></p></div>
+      <div class="step-head"><span class="step-no">STEP 2 OF 5</span><h2 id="s2">Size, length &amp; color</h2><p id="s2sub"></p></div>
       <div class="opts">
         <div id="sizeWrap"><div class="opt-label">Braid size</div><div class="seg" id="sizes"></div></div>
         <div id="lenWrap"><div class="opt-label">Length</div><div class="seg" id="lengths"></div></div>
+        <div id="colorWrap"><div class="opt-label">Hair color / shade</div><div class="seg" id="colors"></div></div>
+        <div id="addonsWrap"><div class="opt-label">Optional add-ons</div><div class="addon-list" id="addonsList"></div></div>
         <label class="check" id="hairWrap"><input type="checkbox" id="ownHair"> <span>I&rsquo;ll bring my own attachment/extensions <span id="hairSave" style="color:var(--muted)"></span></span></label>
         <p class="empty-opts" id="noOpts" hidden>This style has no size or length options. Go on to pick your time.</p>
       </div>
@@ -125,11 +127,12 @@
 <div class="overlay" id="done" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
     <div class="ok">&#10003;</div>
-    <h2 id="doneTitle">Booking ready! Send by text</h2>
+    <h2 id="doneTitle">Booking ready! Send via WhatsApp or Text</h2>
     <p>Your booking reference is <span class="ref num" id="refText"></span>. <span id="doneSub"></span></p>
     <pre id="msgText"></pre>
     <div class="actions">
-      <a class="wa" id="smsLink" href="#">Send booking in Messages</a>
+      <a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Send via WhatsApp</a>
+      <a class="wa" id="smsLink" href="#" style="background:var(--ink)">Send in Messages / Text</a>
       <button class="ghost" type="button" id="copyBtn">Copy booking details</button>
       <button class="ghost" type="button" id="closeBtn">Close</button>
     </div>
@@ -144,6 +147,7 @@
       </a>
       <p>Hair studio for women. Braids, twists, locs and wig installs booked online with upfront pricing.</p>
       <div class="social">
+        <a class="social-btn" href="https://wa.me/13523565913" target="_blank" rel="noopener">WhatsApp</a>
         <a class="social-btn" data-salon="sms-link" href="sms:+13523565913">Text us</a>
       </div>
     </div>
@@ -169,7 +173,7 @@
       <ul>
         <li data-salon="address">Columbus, E Hudson Street</li>
         <li data-salon="hours">Mon&ndash;Fri 8 AM&ndash;8 PM &middot; Sat 7 AM&ndash;8 PM &middot; Sun 1 PM&ndash;7 PM</li>
-        <li>Text: <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></li>
+        <li>WhatsApp / Text: <a class="info-link" href="https://wa.me/13523565913" target="_blank" rel="noopener">WhatsApp</a> &middot; <a class="info-link" data-salon="sms-link" href="sms:+13523565913"><span data-salon="phone">+1 352-356-5913</span></a></li>
       </ul>
     </div>
     <div class="copy">Kyla Slays. All rights reserved.</div>
@@ -187,7 +191,11 @@
   const SALON = P.salon;
   const STYLES = P.styles;
   const SIZES = P.sizes;
+  const WEAVE_SIZES = P.weaveSizes || P.sizes;
   const LENGTHS = P.lengths;
+  const WEAVE_LENGTHS = P.weaveLengths || P.lengths;
+  const COLORS = P.colors || [];
+  const ADDONS = P.addons || [];
   const PROMO = P.promo || { active: false };
   const $ = id => document.getElementById(id);
   const esc = P.esc;
@@ -199,7 +207,7 @@
 
   const DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const STEP_NAMES = ["Style","Size & length","Day & time","Your details","Review"];
+  const STEP_NAMES = ["Style","Size, length & color","Day & time","Your details","Review"];
 
   const state = {
     step: 1,
@@ -208,6 +216,8 @@
     style: STYLES[0].id,
     size: "medium",
     length: "midback",
+    color: COLORS[0] ? COLORS[0].id : "1b",
+    addons: [],
     ownHair: false,
     day: null,
     time: null,
@@ -219,16 +229,30 @@
     return PROMO.code ? `${PROMO.code} savings` : "Promo savings";
   }
 
+  function activeSizesFor(s){
+    return s.sizeType === "weave" ? WEAVE_SIZES : SIZES;
+  }
+
+  function activeLengthsFor(s){
+    return s.lengthType === "weave" ? WEAVE_LENGTHS : LENGTHS;
+  }
+
   function calc(){
     const s = STYLES.find(x => x.id === state.style) || STYLES[0];
-    const sz = s.noSize ? SIZES[1] : SIZES.find(x => x.id === state.size) || SIZES[1];
-    const ln = s.noLength ? LENGTHS[1] : LENGTHS.find(x => x.id === state.length) || LENGTHS[1];
-    const originalPrice = Math.max(0, Math.round((s.price * sz.p * ln.p - (state.ownHair ? s.hair : 0)) / 5) * 5);
+    const sizeList = activeSizesFor(s);
+    const sz = sizeList.find(x => x.id === state.size) || sizeList[1] || sizeList[0];
+    const lenList = activeLengthsFor(s);
+    const ln = lenList.find(x => x.id === state.length) || lenList[1] || lenList[0];
+    const col = COLORS.find(x => x.id === state.color) || COLORS[0] || { id: "1b", label: "#1B Natural Black", price: 0 };
+    const addonsSum = ADDONS.filter(a => state.addons.includes(a.id)).reduce((sum, a) => sum + (a.price || 0), 0);
+    const sizeBase = sz.add !== undefined ? (s.price + sz.add) : (s.price * sz.p);
+    const basePart = ln.add !== undefined ? (sizeBase + ln.add) : (sizeBase * ln.p);
+    const originalPrice = Math.max(0, Math.round((basePart + (col.price || 0) + addonsSum - (state.ownHair ? s.hair : 0)) / 5) * 5);
     const pr = P.applyPromo(originalPrice);
     const mins = Math.round(s.mins * sz.t * ln.t / 15) * 15;
     state.discount = pr.discount;
     state.promoApplied = pr.active;
-    return { s, sz, ln, price: pr.final, mins, discount: pr.discount, originalPrice: pr.original };
+    return { s, sz, ln, col, addonsSum, price: pr.final, mins, discount: pr.discount, originalPrice: pr.original };
   }
 
   function renderProgress(){
@@ -397,6 +421,25 @@
     update();
   });
 
+  $("colors").addEventListener("click", e => {
+    const b = e.target.closest("[data-color]");
+    if (!b) return;
+    state.color = b.dataset.color;
+    update();
+  });
+
+  $("addonsList").addEventListener("change", e => {
+    const chk = e.target.closest("[data-addon]");
+    if (!chk) return;
+    const id = chk.dataset.addon;
+    if (chk.checked) {
+      if (!state.addons.includes(id)) state.addons.push(id);
+    } else {
+      state.addons = state.addons.filter(x => x !== id);
+    }
+    update();
+  });
+
   $("ownHair").addEventListener("change", e => {
     state.ownHair = e.target.checked;
     update();
@@ -404,18 +447,29 @@
 
   function renderOpts(){
     const { s } = calc();
-    $("s2sub").textContent = `For ${s.name}. Smaller braids and longer hair take more time and cost a bit more.`;
-    $("sizeWrap").hidden = !!s.noSize;
-    $("lenWrap").hidden = !!s.noLength;
+    const sizeList = activeSizesFor(s);
+    const lenList = activeLengthsFor(s);
+    if (!sizeList.some(x => x.id === state.size)) state.size = (sizeList[1] || sizeList[0]).id;
+    if (!lenList.some(x => x.id === state.length)) state.length = (lenList[1] || lenList[0]).id;
+    $("s2sub").textContent = `For ${s.name}. Pick your size, length, hair color, and any optional add-ons.`;
+    $("sizeWrap").hidden = false;
+    $("lenWrap").hidden = false;
+    $("colorWrap").hidden = !COLORS.length;
+    $("addonsWrap").hidden = !ADDONS.length;
     $("hairWrap").hidden = !s.hair;
-    $("noOpts").hidden = !(s.noSize && s.noLength && !s.hair);
+    $("noOpts").hidden = true;
     $("hairSave").textContent = s.hair ? `(saves ${money(s.hair)})` : "";
     if (!s.hair) {
       state.ownHair = false;
       $("ownHair").checked = false;
     }
-    $("sizes").innerHTML = SIZES.map(z => `<button type="button" data-size="${esc(z.id)}" aria-pressed="${state.size === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
-    $("lengths").innerHTML = LENGTHS.map(z => `<button type="button" data-len="${esc(z.id)}" aria-pressed="${state.length === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
+    $("sizes").innerHTML = sizeList.map(z => `<button type="button" data-size="${esc(z.id)}" aria-pressed="${state.size === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
+    $("lengths").innerHTML = lenList.map(z => `<button type="button" data-len="${esc(z.id)}" aria-pressed="${state.length === z.id}">${esc(z.label)}<span>${esc(z.note || "")}</span></button>`).join("");
+    $("colors").innerHTML = COLORS.map(c => `<button type="button" data-color="${esc(c.id)}" aria-pressed="${state.color === c.id}"><span class="swatch-row"><i class="swatch-dot" style="background:${esc(c.hex)}" aria-hidden="true"></i>${esc(c.label)}</span><span>${c.price ? "+" + money(c.price) : "Included"}</span></button>`).join("");
+    $("addonsList").innerHTML = ADDONS.map(a => {
+      const checked = state.addons.includes(a.id);
+      return `<label class="check"><span class="check-left"><input type="checkbox" data-addon="${esc(a.id)}" ${checked ? "checked" : ""}><span>${esc(a.label)} <small style="color:var(--muted)">(${esc(a.note)})</small></span></span><span class="check-price">+${money(a.price)}</span></label>`;
+    }).join("");
   }
 
   const today = new Date();
@@ -491,10 +545,13 @@
   });
 
   function optText(){
-    const { s, sz, ln } = calc();
-    const bits = [];
-    if (!s.noSize) bits.push(sz.label);
-    if (!s.noLength) bits.push(ln.label + " length");
+    const { s, sz, ln, col } = calc();
+    const bits = [sz.label, ln.label + (s.lengthType === "weave" ? "" : " length")];
+    if (col) bits.push(col.label);
+    if (state.addons.length) {
+      const names = ADDONS.filter(a => state.addons.includes(a.id)).map(a => a.label);
+      if (names.length) bits.push(names.join(", "));
+    }
     if (state.ownHair) bits.push("own hair");
     return bits.join(" \u00B7 ");
   }
@@ -569,18 +626,21 @@
   function book(){
     if (!validate(3)) return go(3);
     if (!validate(4)) return go(4);
-    const { s, sz, ln, price, mins, discount } = calc();
+    const { s, sz, ln, col, price, mins, discount } = calc();
     const name = $("cname").value.trim();
     const phone = $("cphone").value.trim();
     const email = $("cemail").value.trim();
     const d = DAYS[state.day];
     const ref = `${SALON.code}-${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)}`;
     const upfront = Math.round(price * 0.5 / 5) * 5;
+    const addonNames = ADDONS.filter(a => state.addons.includes(a.id)).map(a => a.label);
     const lines = [
       `Hello ${SALON.name}, I'd like to book:`,
       "",
       `Ref: ${ref}`,
-      `Style: ${s.name}${s.noSize ? "" : " (" + sz.label + ")"}${s.noLength ? "" : ", " + ln.label + " length"}`,
+      `Style: ${s.name}${s.noSize ? "" : " (" + sz.label + ")"}${s.noLength ? "" : ", " + ln.label}`,
+      `Color: ${col.label}`,
+      ...(addonNames.length ? [`Add-ons: ${addonNames.join(", ")}`] : []),
       `Hair: ${state.ownHair ? "I'll bring my own" : (s.hairIncluded ? "Hair included" : "Salon to provide")}`,
       `Date: ${DAYN[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`,
       `Time: ${fmtTime(state.time)} (done by about ${fmtTime(state.time + mins)})`,
@@ -598,11 +658,12 @@
     if (note) lines.push(`Note: ${note}`);
     const msg = lines.join("\n");
     $("refText").textContent = ref;
-    $("doneSub").textContent = `Tap below to send your booking in Messages. A 50% upfront payment of ${money(upfront)} secures your slot.`;
+    $("doneSub").textContent = `Tap below to send your booking via WhatsApp or Messages. A 50% upfront payment of ${money(upfront)} secures your slot.`;
     $("msgText").textContent = msg;
+    $("waLink").href = P.waHref ? P.waHref(msg) : `https://wa.me/${SALON.whatsapp || "13523565913"}?text=${encodeURIComponent(msg)}`;
     $("smsLink").href = P.smsHref ? P.smsHref(msg) : `sms:${SALON.sms || "+13523565913"}&body=${encodeURIComponent(msg)}`;
     $("done").hidden = false;
-    $("smsLink").focus();
+    $("waLink").focus();
   }
 
   $("closeBtn").addEventListener("click", () => { $("done").hidden = true; });

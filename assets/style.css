@@ -803,7 +803,13 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 .seg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .seg button{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:500;text-align:left;min-width:0}
 .seg button span{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.seg button .swatch-row{display:flex;align-items:center;gap:8px}
+.seg button .swatch-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.22);flex:0 0 14px;display:inline-block}
 .seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.addon-list{display:grid;gap:10px}
+.addon-list .check{justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.addon-list .check-left{display:flex;align-items:center;gap:10px}
+.addon-list .check-price{font-size:13px;font-weight:700;color:var(--accent)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .check input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent)}
 .empty-opts{color:var(--muted);margin:0}
